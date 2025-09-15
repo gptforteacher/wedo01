@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LEGO WeDo 1.0 — каталог деталей</title>
+  <meta name="description" content="LEGO WeDo 1.0 — страницы 38–41: каталог деталей с озвучкой на русском и режимом викторины." />
+  <style>
+    :root{
+      --lego-yellow:#ffd400; --lego-blue:#006db7; --text:#111827; --muted:#6b7280;
+      --card:#fff; --border:#e5e7eb; --gray:#f3f4f6; --green:#10b981; --red:#ef4444; --header-h:64px;
+    }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;background:#fff;color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:4px solid var(--lego-yellow)}
+    .brandbar{display:flex;align-items:flex-start;gap:12px;padding:10px 16px;background:#fff}
+    .brandbar h1{margin:0;color:#111;font-size:32px;font-weight:900;letter-spacing:.2px}
+    .brandtext{display:flex;flex-direction:column}
+    .subtitle{margin-top:4px;font-size:15px}
+    .subtitle a{color:#2563eb;text-decoration:underline;text-underline-offset:2px}
+    .subtitle a:hover{text-decoration-thickness:3px}
+    .wrap{max-width:1200px;margin:0 auto;padding:12px 16px}
+    .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    input[type="search"]{flex:1 1 260px;background:#fff;border:2px solid var(--border);color:var(--text);padding:10px 12px;border-radius:12px;outline:none}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--lego-blue);color:#fff;border:0;padding:10px 12px;border-radius:12px;cursor:pointer;user-select:none}
+    main{padding:16px}
+    .layout{max-width:1200px;margin:0 auto;display:grid;grid-template-columns: 360px 1fr;gap:16px}
+    #detail{position:sticky;top:calc(var(--header-h) + 12px); z-index:50}
+    #detail .box{background:var(--card);border:2px solid var(--border);border-radius:16px;overflow:hidden;padding:12px;display:grid;gap:12px;box-shadow:0 6px 16px rgba(0,0,0,.06)}
+    #detail .big{width:100%;aspect-ratio:1/1;background:var(--gray);border:2px dashed var(--border);border-radius:12px;display:grid;place-items:center;overflow:hidden}
+    #detail img{width:100%;height:100%;object-fit:contain;display:block}
+    #detail h2{margin:0;font-size:22px} #detail .meta{color:var(--muted);font-size:13px}
+    #detail .actions{display:flex;gap:10px;flex-wrap:wrap}
+    #gallery{display:grid;gap:16px;grid-template-columns: repeat(auto-fill, minmax(170px, 1fr))}
+    .card{background:var(--card);border:2px solid var(--border);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:minmax(120px,1fr) auto;cursor:pointer;transition:transform .08s ease, box-shadow .08s ease;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+    .card:hover{transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.08)}
+    .thumb{padding:10px;display:grid;place-items:center;background:var(--gray)}
+    .thumb img{width:100%;height:100%;object-fit:contain}
+    .info{padding:10px 12px;border-top:2px solid var(--border)}
+    .name{font-weight:700;font-size:14px;line-height:1.25}
+    .size{color:var(--muted);font-size:12px;margin-top:4px}
+    /* QUIZ */
+    #quiz{display:none;min-height:60vh;max-width:1000px;margin:0 auto;text-align:center}
+    #quiz .q-hero{font-size:22px;margin:10px 0 16px 0}
+    #quiz #quizOptions{justify-items:center;display:grid;gap:16px;grid-template-columns: repeat(auto-fill, minmax(180px, 1fr))}
+    #quiz #quizOptions .card{border-radius:16px; padding:0; width:100%; max-width:200px}
+    #quiz #quizOptions .thumb{min-height:160px}
+    #quiz .toolbar{display:flex;align-items:center;gap:12px;justify-content:center;margin:8px 0 12px 0}
+    #quiz .toolbar .size{font-size:14px}
+    #quiz .big-title{font-size:24px;font-weight:800;margin:6px 0}
+    @media (max-width:900px){ .layout{grid-template-columns:1fr} #detail{position:sticky; top:calc(var(--header-h) + 8px)} }
+  </style>
+</head>
+<body>
+<header id="topHeader">
+  <div class="brandbar">
+    <div class="brandtext">
+      <h1>LEGO WeDo 1.0</h1>
+      <div class="subtitle"><a href="https://t.me/gpt_for_teacher" id="eduLink" target="_blank" rel="noopener">Как создавать образовательные приложения читай в Telegram-канале GPT для учителя ↗</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="row" style="padding:10px 0">
+      <input id="search" type="search" placeholder="Поиск по названию/размеру…" autocomplete="off" />
+      <button id="clearFilter" class="btn">Очистить</button>
+      <button id="quizToggle" class="btn" style="background:#10b981">Режим викторины</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="layout">
+    <section id="detail" aria-live="polite" aria-atomic="true">
+      <div class="box">
+        <div class="big" aria-label="Крупный план">
+          <img id="bigImg" alt="Изображение детали"/>
+        </div>
+        <div>
+          <h2 id="bigName">Выберите деталь</h2>
+          <div class="meta" id="bigMeta">Название и размер</div>
+          <div class="actions">
+            <button id="speakBtn" class="btn">🔊 Озвучить</button>
+            <button id="copyBtn" class="btn" style="background:var(--lego-yellow); color:#111;">📋 Скопировать</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogSection" style="min-height:60vh">
+      <div id="gallery" role="list"></div>
+      <div id="emptyState" class="size" hidden>Ничего не найдено. Измените запрос.</div>
+    </section>
+  </div>
+
+  <!-- QUIZ SETUP MODAL -->
+  <div id="quizSetup" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.4);z-index:200">
+    <div style="background:#fff;border-radius:16px;max-width:520px;width:92%;padding:18px 18px 14px;border:2px solid #e5e7eb;box-shadow:0 10px 30px rgba(0,0,0,.18)">
+      <h3 style="margin:0 0 10px 0;font-size:18px">Режим викторины</h3>
+      <div style="display:grid;gap:10px">
+        <label>Сколько деталей?<br/>
+          <select id="quizCount" style="width:100%;padding:10px;border:2px solid #e5e7eb;border-radius:10px">
+            <option value="10">10 деталей</option>
+            <option value="20">20 деталей</option>
+            <option value="30">30 деталей</option>
+            <option value="all" selected>Все детали</option>
+          </select>
+        </label>
+        <label>Таймер (на всю викторину):<br/>
+          <select id="quizTimer" style="width:100%;padding:10px;border:2px solid #e5e7eb;border-radius:10px">
+            <option value="0" selected>Без таймера</option>
+            <option value="60">1 минута</option>
+            <option value="180">3 минуты</option>
+            <option value="300">5 минут</option>
+            <option value="600">10 минут</option>
+          </select>
+        </label>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px">
+          <button id="quizCancel" class="btn" style="background:#6b7280">Отмена</button>
+          <button id="quizStart" class="btn" style="background:#10b981">Начать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ SECTION -->
+  <section id="quiz">
+    <div class="toolbar">
+      <div id="quizProgress" class="size">Вопрос 1/1</div>
+      <div id="quizTimerBox" class="size"></div>
+      <button id="quizExit" class="btn" style="background:#ef4444">Выйти из викторины</button>
+    </div>
+    <div id="quizQuestion" class="big-title q-hero">Вопрос</div>
+    <div id="quizOptions"></div>
+    <div id="quizDone" style="display:none;margin-top:16px;padding:16px;border:2px solid #e5e7eb;border-radius:12px;background:#fff">
+      <h3 style="margin:0 0 8px 0">Результаты</h3>
+      <div class="size" id="quizStats"></div>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center">
+        <button id="quizAgain" class="btn" style="background:#10b981">Сыграть ещё</button>
+        <button id="quizBack" class="btn">В каталог</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const parts = [{"id": "кирпич-красный-2x2", "name": "Кирпич, , красный", "size": "2x2", "image": "images/кирпич-красный-2x2.png", "page": 38, "raw_caption": "Кирпич, 2x2, красный", "neighbors": ["300321", "Перечень элементов LEGO® 9580"], "count": ""}, {"id": "кирпич-для-перекрытия-2x2", "name": "Кирпич для перекрытия", "size": "2x2", "image": "images/кирпич-для-перекрытия-2x2.png", "page": 38, "raw_caption": "Кирпич для перекрытия, 2x2/45", "neighbors": ["градусов, обратный, красный", "366021"], "count": ""}, {"id": "балка-с-шипами-1x2", "name": "Балка с шипами", "size": "1x2", "image": "images/балка-с-шипами-1x2.png", "page": 38, "raw_caption": "Балка с шипами, 1x2, красная", "neighbors": ["370021", "Перечень элементов LEGO® 9580"], "count": ""}, {"id": "кирпич-красный-2x4", "name": "Кирпич, , красный", "size": "2x4", "image": "images/кирпич-красный-2x4.png", "page": 38, "raw_caption": "Кирпич, 2x4, красный", "neighbors": ["300121", "300321"], "count": ""}, {"id": "петля-красная-1x2", "name": "Петля, , красная", "size": "1x2", "image": "images/петля-красная-1x2.png", "page": 38, "raw_caption": "Петля, 1x2, красная", "neighbors": ["4173322", "370021"], "count": ""}, {"id": "кирпич-для-перекрытия-1x2", "name": "Кирпич для перекрытия", "size": "1x2", "image": "images/кирпич-для-перекрытия-1x2.png", "page": 38, "raw_caption": "Кирпич для перекрытия, 1x2/45", "neighbors": ["градусов, обратный, красный", "366521"], "count": ""}, {"id": "кирпич-красный-2x6", "name": "Кирпич, , красный", "size": "2x6", "image": "images/кирпич-красный-2x6.png", "page": 38, "raw_caption": "Кирпич, 2x6, красный", "neighbors": ["4181138", "300121"], "count": ""}, {"id": "кирпич-скошенный-красный-1x6", "name": "Кирпич, , скошенный, красный", "size": "1x6", "image": "images/кирпич-скошенный-красный-1x6.png", "page": 38, "raw_caption": "Кирпич, 1x6, скошенный, красный", "neighbors": ["4160390", "4173322"], "count": ""}, {"id": "балка-с-основанием", "name": "Балка с основанием", "size": "", "image": "images/балка-с-основанием.png", "page": 38, "raw_caption": "Балка с основанием, 2-модульная,", "neighbors": ["красная", "4207715"], "count": ""}, {"id": "кирпич-красный-1x4", "name": "Кирпич, , красный", "size": "1x4", "image": "images/кирпич-красный-1x4.png", "page": 38, "raw_caption": "Кирпич, 1x4, красный", "neighbors": ["301021", "4181138"], "count": ""}, {"id": "кирпич-для-перекрытия-2x2", "name": "Кирпич для перекрытия", "size": "2x2", "image": "images/кирпич-для-перекрытия-2x2-2.png", "page": 38, "raw_caption": "Кирпич для перекрытия, 2x2/45", "neighbors": ["градусов, красный", "303921"], "count": ""}, {"id": "поворотный-стол-2x2", "name": "Поворотный стол", "size": "2x2", "image": "images/поворотный-стол-2x2.png", "page": 38, "raw_caption": "Поворотный стол, 2x2, красный", "neighbors": ["368021 + 4540203", "4207715"], "count": ""}, {"id": "балка-с-шипами-1x6", "name": "Балка с шипами", "size": "1x6", "image": "images/балка-с-шипами-1x6.png", "page": 38, "raw_caption": "Балка с шипами, 1x6, красная", "neighbors": ["389421", "301021"], "count": ""}, {"id": "кирпич-для-перекрытия-1x2", "name": "Кирпич для перекрытия", "size": "1x2", "image": "images/кирпич-для-перекрытия-1x2-2.png", "page": 38, "raw_caption": "Кирпич для перекрытия, 1x2/45", "neighbors": ["градусов, красный", "4121934"], "count": ""}, {"id": "основание-красное", "name": "Основание, красное", "size": "", "image": "images/основание-красное.png", "page": 38, "raw_caption": "Основание, красное", "neighbors": ["4278275", "368021 + 4540203"], "count": ""}, {"id": "балка-с-шипами-1x8", "name": "Балка с шипами", "size": "1x8", "image": "images/балка-с-шипами-1x8.png", "page": 38, "raw_caption": "Балка с шипами, 1x8, красная", "neighbors": ["370221", "389421"], "count": ""}, {"id": "кирпич-с-соединительным-1x2", "name": "Кирпич, , с соединительным", "size": "1x2", "image": "images/кирпич-с-соединительным-1x2.png", "page": 38, "raw_caption": "Кирпич, 1x2, с соединительным", "neighbors": ["штифтом, тёмно-серый", "4211087"], "count": ""}, {"id": "балка-с-шипами-1x16", "name": "Балка с шипами", "size": "1x16", "image": "images/балка-с-шипами-1x16.png", "page": 38, "raw_caption": "Балка с шипами, 1x16, красная", "neighbors": ["370321", "370221"], "count": ""}, {"id": "балка-с-шипами-и-отверстием-1x2", "name": "Балка с шипами и отверстием", "size": "1x2", "image": "images/балка-с-шипами-и-отверстием-1x2.png", "page": 38, "raw_caption": "Балка с шипами и отверстием, 1x2,", "neighbors": ["тёмно-серая", "4210935"], "count": ""}, {"id": "пластина-с-отверстиями-2x6", "name": "Пластина с отверстиями", "size": "2x6", "image": "images/пластина-с-отверстиями-2x6.png", "page": 39, "raw_caption": "4x", "neighbors": ["Пластина с отверстиями,", "2x6, белая"], "count": "4x"}, {"id": "кирпич-для-перекрытия-2x3", "name": "Кирпич для перекрытия", "size": "2x3", "image": "images/кирпич-для-перекрытия-2x3.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич для перекрытия, 2x3/25", "градусов, жёлтый"], "count": "2x"}, {"id": "кирпич-жёлтый-2x2", "name": "Кирпич, , жёлтый", "size": "2x2", "image": "images/кирпич-жёлтый-2x2.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич, 2x2, жёлтый", "300324"], "count": "2x"}, {"id": "пластина-с-отверстиями-2x8", "name": "Пластина с отверстиями", "size": "2x8", "image": "images/пластина-с-отверстиями-2x8.png", "page": 39, "raw_caption": "4x", "neighbors": ["Пластина с отверстиями,", "2x8, белая"], "count": "4x"}, {"id": "кирпич-жёлтый-2x4", "name": "Кирпич, , жёлтый", "size": "2x4", "image": "images/кирпич-жёлтый-2x4.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич, 2x4, жёлтый", "300124"], "count": "2x"}, {"id": "кирпич-для-перекрытия-1x3", "name": "Кирпич для перекрытия", "size": "1x3", "image": "images/кирпич-для-перекрытия-1x3.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич для перекрытия, 1x3/25", "градусов, жёлтый"], "count": "2x"}, {"id": "кирпич-жёлтый-2x6", "name": "Кирпич, , жёлтый", "size": "2x6", "image": "images/кирпич-жёлтый-2x6.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич, 2x6, жёлтый", "4181143"], "count": "2x"}, {"id": "кирпич-для-перекрытия-2x2", "name": "Кирпич для перекрытия", "size": "2x2", "image": "images/кирпич-для-перекрытия-2x2-3.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич для перекрытия, 2x2/45", "градусов, жёлтый"], "count": "2x"}, {"id": "пластина-белая-1x4", "name": "Пластина, , белая", "size": "1x4", "image": "images/пластина-белая-1x4.png", "page": 39, "raw_caption": "4x", "neighbors": ["Пластина, 1x4, белая", "371001"], "count": "4x"}, {"id": "пластина-белая-1x8", "name": "Пластина, , белая", "size": "1x8", "image": "images/пластина-белая-1x8.png", "page": 39, "raw_caption": "4x", "neighbors": ["Пластина, 1x8, белая", "346001"], "count": "4x"}, {"id": "кирпич-для-перекрытия-2x3", "name": "Кирпич для перекрытия", "size": "2x3", "image": "images/кирпич-для-перекрытия-2x3-2.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич для перекрытия, 2x3/25", "градусов, обратный, жёлтый"], "count": "2x"}, {"id": "кирпич-жёлтый-1x2", "name": "Кирпич, , жёлтый", "size": "1x2", "image": "images/кирпич-жёлтый-1x2.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич, 1x2, жёлтый", "300424"], "count": "2x"}, {"id": "кирпич-жёлтый-1x4", "name": "Кирпич, , жёлтый", "size": "1x4", "image": "images/кирпич-жёлтый-1x4.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич, 1x4, жёлтый", "301024"], "count": "2x"}, {"id": "пластина-зелёная-2x4", "name": "Пластина, , зелёная", "size": "2x4", "image": "images/пластина-зелёная-2x4.png", "page": 39, "raw_caption": "4x", "neighbors": ["Пластина, 2x4, зелёная", "302028"], "count": "4x"}, {"id": "кирпич-для-перекрытия-1x3", "name": "Кирпич для перекрытия", "size": "1x3", "image": "images/кирпич-для-перекрытия-1x3-2.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич для перекрытия, 1x3/25", "градусов, обратный, жёлтый"], "count": "2x"}, {"id": "кирпич-жёлтый-1x6", "name": "Кирпич, , жёлтый", "size": "1x6", "image": "images/кирпич-жёлтый-1x6.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич, 1x6, жёлтый", "300924"], "count": "2x"}, {"id": "кирпич-круглый-2x2", "name": "Кирпич, , круглый", "size": "2x2", "image": "images/кирпич-круглый-2x2.png", "page": 39, "raw_caption": "4x", "neighbors": ["Кирпич, 2x2, круглый,", "светло-зелёный"], "count": "4x"}, {"id": "петля-жёлтая-1x2", "name": "Петля, , жёлтая", "size": "1x2", "image": "images/петля-жёлтая-1x2.png", "page": 39, "raw_caption": "2x", "neighbors": ["Петля, 1x2, жёлтая", "4220284"], "count": "2x"}, {"id": "кирпич-скошенный-жёлтый-1x6", "name": "Кирпич, , скошенный, жёлтый", "size": "1x6", "image": "images/кирпич-скошенный-жёлтый-1x6.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич, 1x6, скошенный, жёлтый", "4160392"], "count": "2x"}, {"id": "кирпич-для-перекрытия-2x2", "name": "Кирпич для перекрытия", "size": "2x2", "image": "images/кирпич-для-перекрытия-2x2-4.png", "page": 39, "raw_caption": "2x", "neighbors": ["Кирпич для перекрытия, 2x2/45", "градусов, жёлтый"], "count": "2x"}, {"id": "черепица-светло-зелёная-1x4", "name": "Черепица, , светло-зелёная", "size": "1x4", "image": "images/черепица-светло-зелёная-1x4.png", "page": 39, "raw_caption": "2x", "neighbors": ["Черепица, 1x4, светло-зелёная", "4164021"], "count": "2x"}, {"id": "зубчатое-колесо-малое-8-зубое", "name": "Зубчатое колесо, малое ()", "size": "8-зубое", "image": "images/зубчатое-колесо-малое-8-зубое.png", "page": 40, "raw_caption": "2x", "neighbors": ["Зубчатое колесо, малое (8-зубое),", "тёмно-серое"], "count": "2x"}, {"id": "зубчатое-колесо-большое-24", "name": "Зубчатое колесо, большое (24-", "size": "", "image": "images/зубчатое-колесо-большое-24.png", "page": 40, "raw_caption": "2x", "neighbors": ["Зубчатое колесо, большое (24-", "зубое), тёмно-серое"], "count": "2x"}, {"id": "минифигура", "name": "Минифигура", "size": "", "image": "images/минифигура.png", "page": 40, "raw_caption": "1x", "neighbors": ["Минифигура, шапка,", "светло-зелёная"], "count": "1x"}, {"id": "втулка-серая", "name": "Втулка, серая", "size": "", "image": "images/втулка-серая.png", "page": 40, "raw_caption": "6x", "neighbors": ["Втулка, серая", "4211622"], "count": "6x"}, {"id": "зубчатое-колесо-24-зубое", "name": "Зубчатое колесо", "size": "24-зубое", "image": "images/зубчатое-колесо-24-зубое.png", "page": 40, "raw_caption": "2x", "neighbors": ["Зубчатое колесо, 24-зубое,", "коронное, серое"], "count": "2x"}, {"id": "минифигура", "name": "Минифигура", "size": "", "image": "images/минифигура-2.png", "page": 40, "raw_caption": "1x", "neighbors": ["Минифигура, парик, красный", "4292017"], "count": "1x"}, {"id": "соединительный-штифт-с-втулкой", "name": "Соединительный штифт с втулкой", "size": "", "image": "images/соединительный-штифт-с-втулкой.png", "page": 40, "raw_caption": "6x", "neighbors": ["Соединительный штифт с втулкой,", "чёрный"], "count": "6x"}, {"id": "зубчатое-колесо-червячное-серое", "name": "Зубчатое колесо, червячное, серое", "size": "", "image": "images/зубчатое-колесо-червячное-серое.png", "page": 40, "raw_caption": "1x", "neighbors": ["Зубчатое колесо, червячное, серое", "4211510"], "count": "1x"}, {"id": "минифигура", "name": "Минифигура", "size": "", "image": "images/минифигура-3.png", "page": 40, "raw_caption": "1x", "neighbors": ["Минифигура, голова, жёлтая", "4506830"], "count": "1x"}, {"id": "соединительный-штифт-полуось", "name": "Соединительный штифт-полуось", "size": "", "image": "images/соединительный-штифт-полуось.png", "page": 40, "raw_caption": "4x", "neighbors": ["Соединительный штифт-полуось,", "бежевый"], "count": "4x"}, {"id": "зубчатая-рейка-белая-10-зубая", "name": "Зубчатая рейка, , белая", "size": "10-зубая", "image": "images/зубчатая-рейка-белая-10-зубая.png", "page": 40, "raw_caption": "2x", "neighbors": ["Зубчатая рейка, 10-зубая, белая", "4250465"], "count": "2x"}, {"id": "ось-3-модульная-серая", "name": "Ось, 3-модульная, серая", "size": "", "image": "images/ось-3-модульная-серая.png", "page": 40, "raw_caption": "2x", "neighbors": ["Ось, 3-модульная, серая", "4211815"], "count": "2x"}, {"id": "минифигура", "name": "Минифигура", "size": "", "image": "images/минифигура-4.png", "page": 40, "raw_caption": "1x", "neighbors": ["Минифигура, голова, жёлтая", "4506812"], "count": "1x"}, {"id": "кулачок-тёмно-серый", "name": "Кулачок, тёмно-серый", "size": "", "image": "images/кулачок-тёмно-серый.png", "page": 40, "raw_caption": "4x", "neighbors": ["Кулачок, тёмно-серый", "4210759"], "count": "4x"}, {"id": "ось-6-модульная-чёрная", "name": "Ось, 6-модульная, чёрная", "size": "", "image": "images/ось-6-модульная-чёрная.png", "page": 40, "raw_caption": "2x", "neighbors": ["Ось, 6-модульная, чёрная", "370626"], "count": "2x"}, {"id": "минифигура", "name": "Минифигура", "size": "", "image": "images/минифигура-5.png", "page": 40, "raw_caption": "1x", "neighbors": ["Минифигура, тело, белое с", "изображением сёрфера"], "count": "1x"}, {"id": "ось-8-модульная-чёрная", "name": "Ось, 8-модульная, чёрная", "size": "", "image": "images/ось-8-модульная-чёрная.png", "page": 40, "raw_caption": "2x", "neighbors": ["Ось, 8-модульная, чёрная", "370726"], "count": "2x"}, {"id": "минифигура", "name": "Минифигура", "size": "", "image": "images/минифигура-6.png", "page": 40, "raw_caption": "1x", "neighbors": ["Минифигура, ноги, коричневые", "4221886"], "count": "1x"}, {"id": "кирпич-8x16", "name": "Кирпич", "size": "8x16", "image": "images/кирпич-8x16.png", "page": 40, "raw_caption": "2x", "neighbors": ["LEGO, логотип LEGO и WEDO являются торговыми марками LEGO Group. ©2009 The LEGO Group.", "4210759"], "count": "2x"}, {"id": "кирпич-с-изображением-глаза-1x1", "name": "Кирпич,  с изображением глаза", "size": "1x1", "image": "images/кирпич-с-изображением-глаза-1x1.png", "page": 40, "raw_caption": "4x", "neighbors": ["Кирпич, 1x1 с изображением глаза,", "белый"], "count": "4x"}, {"id": "шина-30-чёрная-4x4", "name": "Шина, 30, , чёрная", "size": "4x4", "image": "images/шина-30-чёрная-4x4.png", "page": 41, "raw_caption": "2x", "neighbors": ["Шина, 30, 4x4, чёрная", "281526"], "count": "2x"}, {"id": "струна-30-модульная-с", "name": "Струна, 30- модульная с", "size": "", "image": "images/струна-30-модульная-с.png", "page": 41, "raw_caption": "1x", "neighbors": ["Струна, 30- модульная с", "наконечниками, чёрная"], "count": "1x"}, {"id": "шкив-большой-со-ступицей-24x4", "name": "Шкив, большой, (со ступицей)", "size": "24x4", "image": "images/шкив-большой-со-ступицей-24x4.png", "page": 41, "raw_caption": "2x", "neighbors": ["Шкив, большой, (со ступицей) 24x4,", "светло-зелёный"], "count": "2x"}, {"id": "датчик-расстояния-серый", "name": "Датчик расстояния, серый", "size": "", "image": "images/датчик-расстояния-серый.png", "page": 41, "raw_caption": "1x", "neighbors": ["Датчик расстояния, серый", "4535734"], "count": "1x"}, {"id": "ремень-жёлтый-33мм", "name": "Ремень, , жёлтый", "size": "33мм", "image": "images/ремень-жёлтый-33мм.png", "page": 41, "raw_caption": "2x", "neighbors": ["Ремень, 33 мм, жёлтый", "4544151"], "count": "2x"}, {"id": "датчик-наклона-серый", "name": "Датчик наклона, серый", "size": "", "image": "images/датчик-наклона-серый.png", "page": 41, "raw_caption": "1x", "neighbors": ["Датчик наклона, серый", "4535729"], "count": "1x"}, {"id": "коробка-передач-прозрачная", "name": "Коробка передач, прозрачная", "size": "", "image": "images/коробка-передач-прозрачная.png", "page": 41, "raw_caption": "1x", "neighbors": ["Коробка передач, прозрачная", "4142824"], "count": "1x"}, {"id": "мотор-серый", "name": "Мотор, серый", "size": "", "image": "images/мотор-серый.png", "page": 41, "raw_caption": "1x", "neighbors": ["Мотор, серый", "4506083"], "count": "1x"}, {"id": "лего-коммутатор-серый", "name": "Лего-коммутатор, серый", "size": "", "image": "images/лего-коммутатор-серый.png", "page": 41, "raw_caption": "ЛЕГО-коммутатор, серый", "neighbors": ["4535710", "4506083"], "count": ""}];
+
+  function normalizeSizeForTTS(size){
+    if(!size) return '';
+    let s = String(size);
+    s = s.replace(/(\d+)\s*[xх×]\s*(\d+)/gi, (_,$1,$2)=>`${$1} на ${$2}`);
+    s = s.replace(/(\d+)\s*на\s*(\d+)\s*[xх×]\s*(\d+)/gi, (_,$1,$2,$3)=>`${$1} на ${$2} на ${$3}`);
+    s = s.replace(/(\d+)\s*[mMМм]\b/g, '$1 эм');
+    s = s.replace(/Ø\s*(\d+)/gi, 'диаметр $1');
+    return s;
+  }
+  function makeTitle(p){
+    let raw = String(p.name||'').trim().replace(/\s*,\s*$/,'');
+    raw = raw.replace(/,\s*,\s*/g, ', ');
+    if(p.size && String(p.size).trim()){
+      return raw ? `${raw}, ${p.size}` : String(p.size);
+    }
+    return raw || 'Без названия';
+  }
+  function makeTTS(p){
+    const name = (p.name||'').replace(/,\s*,\s*/g, ', ').replace(/\s*,\s*$/,'');
+    const size = normalizeSizeForTTS(p.size||'');
+    return [name, size].filter(Boolean).join(', ');
+  }
+  function speak(text){
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ru-RU';
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().includes('ru'));
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+
+  const els = {
+    gallery: document.getElementById('gallery'),
+    empty: document.getElementById('emptyState'),
+    search: document.getElementById('search'),
+    bigImg: document.getElementById('bigImg'),
+    bigName: document.getElementById('bigName'),
+    bigMeta: document.getElementById('bigMeta'),
+    speakBtn: document.getElementById('speakBtn'),
+    copyBtn: document.getElementById('copyBtn'),
+  };
+  let current = null;
+
+  function cardTemplate(p){
+    const title = makeTitle(p) || (p.raw_caption || '').trim();
+    const qty = p.count ? `кол-во: ${p.count}` : '';
+    return `<article class="card" role="listitem" data-id="${p.id}" title="${title}">
+      <div class="thumb"><img src="${p.image}" alt="${title}"/></div>
+      <div class="info">
+        <div class="name">${title || 'Без названия'}</div>
+        <div class="size">${qty}</div>
+      </div>
+    </article>`;
+  }
+
+  function render(list){
+    const q = els.search.value.trim().toLowerCase();
+    const filtered = q ? list.filter(p => [p.name,p.size,(p.raw_caption||''),...(p.neighbors||[])].filter(Boolean).some(v => String(v).toLowerCase().includes(q))) : list;
+    els.gallery.innerHTML = filtered.map(cardTemplate).join('');
+    els.empty.hidden = filtered.length > 0;
+    Array.from(els.gallery.querySelectorAll('.card')).forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.getAttribute('data-id');
+        const p = parts.find(x => x.id === id);
+        if(p) select(p, true);
+      });
+    });
+  }
+
+  function select(p, speakNow=false){
+    current = p;
+    const title = makeTitle(p) || (p.raw_caption || '').trim();
+    els.bigImg.src = p.image || '';
+    els.bigImg.alt = title;
+    els.bigName.textContent = title;
+    els.bigMeta.textContent = '';
+    document.title = `LEGO WeDo 1.0: ${title}`;
+    if(speakNow) speak(makeTTS(p));
+  }
+
+  document.getElementById('clearFilter').addEventListener('click', ()=> { els.search.value=''; render(parts); });
+  els.search.addEventListener('input', ()=> render(parts));
+  els.speakBtn.addEventListener('click', ()=> { if(current) speak(makeTTS(current)); });
+  els.copyBtn.addEventListener('click', ()=> { if(!current) return; const t = makeTitle(current); navigator.clipboard.writeText(t); });
+
+  // === QUIZ ===
+  let quiz = { active:false, order:[], i:0, errors:0, start:0, timerId:null, left:0, total:0, lastSetup:{count:'all', timer:0} };
+  const elsQ = {
+    toggle: document.getElementById('quizToggle'),
+    setup: document.getElementById('quizSetup'),
+    start: document.getElementById('quizStart'),
+    cancel: document.getElementById('quizCancel'),
+    count: document.getElementById('quizCount'),
+    timerSel: document.getElementById('quizTimer'),
+    section: document.getElementById('quiz'),
+    progress: document.getElementById('quizProgress'),
+    timerBox: document.getElementById('quizTimerBox'),
+    question: document.getElementById('quizQuestion'),
+    options: document.getElementById('quizOptions'),
+    done: document.getElementById('quizDone'),
+    stats: document.getElementById('quizStats'),
+    again: document.getElementById('quizAgain'),
+    back: document.getElementById('quizBack'),
+    exit: document.getElementById('quizExit')
+  };
+  function toggleSetup(show){ elsQ.setup.style.display = show ? 'flex' : 'none'; }
+  function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+  function sample(arr,n){ return shuffle(arr).slice(0,n); }
+  function formatDur(sec){ sec=Math.max(0,Math.round(sec)); const m=Math.floor(sec/60), s=sec%60; return `${m}:${String(s).padStart(2,'0')}`; }
+
+  function startQuiz(setup){
+    if(elsQ.toggle) elsQ.toggle.textContent = 'В каталог';
+    quiz.active=true; quiz.errors=0;
+    elsQ.done.style.display='none';
+    elsQ.section.style.display='block';
+    const layout=document.querySelector('.layout'); if(layout){ layout.style.display='none'; }
+    let pool=parts.slice().filter(p=>p.image);
+    pool=shuffle(pool);
+    if(setup.count!=='all'){ const n=Math.min(pool.length, parseInt(setup.count,10)||10); pool=pool.slice(0,n); }
+    quiz.order=pool; quiz.i=0; quiz.total=pool.length;
+    quiz.start=Date.now(); quiz.left=parseInt(setup.timer,10)||0; quiz.lastSetup=setup;
+    if(quiz.timerId){ clearInterval(quiz.timerId); quiz.timerId=null; }
+    if(quiz.left>0){
+      elsQ.timerBox.textContent=`Таймер: ${formatDur(quiz.left)}`;
+      quiz.timerId=setInterval(()=>{ quiz.left-=1; elsQ.timerBox.textContent=`Таймер: ${formatDur(quiz.left)}`; if(quiz.left<=0){ clearInterval(quiz.timerId); finishQuiz(true);} },1000);
+    } else { elsQ.timerBox.textContent=''; }
+    nextQuestion();
+  }
+  function finishQuiz(timeUp=false){
+    quiz.active=false;
+    if(quiz.timerId){ clearInterval(quiz.timerId); quiz.timerId=null; }
+    const spent=(Date.now()-quiz.start)/1000;
+    elsQ.progress.textContent='Готово';
+    elsQ.options.innerHTML='';
+    elsQ.question.textContent=timeUp?'Время вышло!':'Викторина завершена';
+    elsQ.done.style.display='';
+    elsQ.stats.textContent=`Вопросов: ${quiz.total}. Ошибок: ${quiz.errors}. Потрачено времени: ${formatDur(spent)}.`;
+    speak(timeUp?'Время вышло.':'Викторина завершена.');
+  }
+  function buildOptions(correct){
+    const distractors=sample(parts.filter(p=>p.id!==correct.id && p.image),3);
+    const options=shuffle([correct,...distractors]);
+    elsQ.options.innerHTML=options.map(o=>(
+      `<button class="card" data-id="${o.id}" style="border-width:3px;transition:border-color .15s ease">
+        <div class="thumb"><img src="${o.image}" alt=""/></div>
+        <div class="info" style="display:none"><div class="name">&nbsp;</div></div>
+      </button>`
+    )).join('');
+    Array.from(elsQ.options.querySelectorAll('.card')).forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const id=btn.getAttribute('data-id');
+        if(id===correct.id){
+          btn.style.borderColor='#10b981';
+          const title=makeTitle(correct);
+          elsQ.question.textContent='Правильно!';
+          speak('Правильно. ' + makeTTS(correct));
+          setTimeout(()=>{ nextQuestion(); }, 700);
+        } else {
+          btn.style.borderColor='#ef4444';
+          quiz.errors+=1;
+          speak('Нет. Попробуй ещё.');
+        }
+      });
+    });
+  }
+  function nextQuestion(){
+    if(quiz.i>=quiz.order.length){ finishQuiz(false); return; }
+    const cur=quiz.order[quiz.i++];
+    const title=makeTitle(cur);
+    elsQ.progress.textContent=`Вопрос ${quiz.i}/${quiz.total}`;
+    elsQ.question.textContent=`Выбери деталь: ${title}`;
+    speak('Выбери деталь: ' + makeTTS(cur));
+    buildOptions(cur);
+  }
+  function exitQuizToCatalog(){
+    if(quiz.timerId){ clearInterval(quiz.timerId); quiz.timerId=null; }
+    quiz.active=false;
+    elsQ.section.style.display='none';
+    const layout=document.querySelector('.layout'); if(layout){ layout.style.display=''; }
+    if(elsQ.toggle) elsQ.toggle.textContent='Режим викторины';
+  }
+  document.getElementById('quizToggle').addEventListener('click',()=>{
+    if(elsQ.section.style.display==='block'){ exitQuizToCatalog(); }
+    else { toggleSetup(true); }
+  });
+  document.getElementById('quizCancel').addEventListener('click',()=> toggleSetup(false));
+  document.getElementById('quizStart').addEventListener('click',()=>{ toggleSetup(false); startQuiz({count: elsQ.count.value, timer: elsQ.timerSel.value}); });
+  document.getElementById('quizExit').addEventListener('click',()=> exitQuizToCatalog());
+  document.getElementById('quizAgain').addEventListener('click',()=>{ elsQ.done.style.display='none'; startQuiz(quiz.lastSetup); });
+  document.getElementById('quizBack').addEventListener('click',()=> exitQuizToCatalog());
+
+  // Init
+  render(parts);
+  if(parts && parts.length) select(parts[0]);
+})();  
+</script>
+</body>
+</html>
